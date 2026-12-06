@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import axios from "axios"
 import { Link } from "react-router-dom"
 import SmokeWisp from "./SmokeWisp"
-import FeatureCard from "./FeatureCard"
+import FeatureCarousel from "./FeatureCarousel"
 import useInView from "../hooks/useInView"
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -17,7 +17,7 @@ export default function Gallery() {
     const fetchProjects = async () => {
       try {
         const response = await axios.get(`${API_URL}/features`, {
-          params: { showOnHome: true, limit: 6 },
+          params: { showOnHome: true, limit: 7 },
         })
         setProjects(response.data.features)
         setLoading(false)
@@ -36,8 +36,13 @@ export default function Gallery() {
       <SmokeWisp flip rotate={18} className="absolute -z-10 bottom-4 left-[4%] w-[70px] h-[160px] pointer-events-none" />
       <SmokeWisp color="#f8f8f8" flip rotate={-8} className="absolute -z-10 bottom-8 right-[25%] w-[60px] h-[140px] pointer-events-none" />
       <div className={`max-w-[1360px] mx-auto reveal ${inView ? "in-view" : ""}`}>
-        <div className="w-12 h-1 bg-brand-green rounded-full mb-4"></div>
-        <h2 className="text-3xl font-bold text-white mb-12 hover:text-brand-green transition-colors duration-300 inline-block cursor-default">Featured Works</h2>
+        <div className="text-center mb-6">
+          <div className="w-12 h-1 bg-brand-green rounded-full mx-auto mb-4"></div>
+          <h2 className="text-3xl md:text-4xl font-bold text-white hover:text-brand-green transition-colors duration-300 inline-block cursor-default">Featured Works</h2>
+          <p className="text-brand-white mt-4 max-w-xl mx-auto">
+            A few recent projects we're proud of. Drag, swipe, or use the arrows to browse.
+          </p>
+        </div>
 
         {loading ? (
           <div className="text-white text-center">Loading...</div>
@@ -45,15 +50,7 @@ export default function Gallery() {
           <p className="text-brand-white text-center">No projects yet.</p>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
-              {projects.map((project, index) => (
-                <FeatureCard
-                  key={project._id}
-                  project={project}
-                  delay={index * 0.08}
-                />
-              ))}
-            </div>
+            <FeatureCarousel projects={projects} />
             <div className="mt-12 text-center">
               <Link
                 to="/portfolio"
