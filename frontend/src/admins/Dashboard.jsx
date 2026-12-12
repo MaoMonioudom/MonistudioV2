@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { FiHome, FiSettings, FiLogOut, FiMenu, FiX, FiImage, FiLayers, FiUsers, FiUserPlus, FiBriefcase, FiChevronDown, FiChevronRight, FiMail } from 'react-icons/fi';
+import { FiHome, FiSettings, FiLogOut, FiMenu, FiX, FiImage, FiLayers, FiUsers, FiUserPlus, FiBriefcase, FiChevronDown, FiChevronRight, FiMail, FiBookOpen } from 'react-icons/fi';
 import axios from 'axios';
 import Services from './Services';
 import Features from './Features';
+import Projects from './Projects';
 import BannersHub from './BannersHub';
 import TeamActivities from './TeamActivities';
 import TeamMembers from './TeamMembers';
@@ -104,6 +105,7 @@ const Dashboard = () => {
     { path: '/admin/banners', label: 'Banners', icon: FiLayers },
     { path: '/admin/partners', label: 'Trusted By', icon: FiBriefcase },
     { path: '/admin/features', label: 'Featured Works', icon: FiImage },
+    { path: '/admin/projects', label: 'Projects', icon: FiBookOpen },
     { path: '/admin/services', label: 'Services', icon: FiSettings },
     { path: '/admin/team-members', label: 'Team Members', icon: FiUserPlus },
     { path: '/admin/team-activities', label: 'Team Activities', icon: FiUsers }
@@ -120,6 +122,8 @@ const Dashboard = () => {
         return <Services />;
       case '/admin/features':
         return <Features />;
+      case '/admin/projects':
+        return <Projects />;
       case '/admin/partners':
         return <Partners />;
       case '/admin/contact-submissions':

@@ -2,13 +2,15 @@ import { useState } from "react";
 import logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
 
-export default function Nav() {
+// solid: darker bar for pages with light sections, so the menu stays readable
+export default function Nav({ solid = false }) {
   const [open, setOpen] = useState(false);
 
   // Center nav links
   const menuLinks = {
     Home: "/",
     Gallery: "/portfolio",
+    Projects: "/projects",
     Services: "/service",
     About: "/about",
   };
@@ -16,7 +18,7 @@ export default function Nav() {
   const menuItems = Object.keys(menuLinks);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-black/40 backdrop-blur-md">
+    <header className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md ${solid ? "bg-black/80" : "bg-black/40"}`}>
       <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* Logo */}

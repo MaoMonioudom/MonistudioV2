@@ -3,6 +3,7 @@ import Nav from "../components/Nav"
 import Hero from "../components/Hero"
 import AboutTeaser from "../components/AboutTeaser"
 import Gallery from "../components/Gallery"
+import HomeProjects from "../components/HomeProjects"
 import Service from "../components/Service"
 import TrustedBy from "../components/TrustedBy"
 import Testimonials from "../components/Testimonials"
@@ -22,6 +23,7 @@ const Home = () => {
       <Hero />
       <TrustedBy />
       <Gallery />
+      <HomeProjects />
       <Service />
       <Testimonials />
       <InTouchMessage />

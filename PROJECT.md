@@ -7,7 +7,7 @@ work done on it so far.
 
 ## What it is
 
-- Public site: home, portfolio (works grid), services, about, contact.
+- Public site: home, gallery (works grid, `/portfolio`), projects, services, about, contact.
 - Admin dashboard (`/admin/*`): login-gated CRUD for everything shown on the
   public site — banners, services, portfolio features, partners, team
   members/activities, contact-page banners, and viewing contact-form
@@ -67,6 +67,13 @@ route file mounted under `/api/<resource>` in `server.js`:
   filter buttons)
 - **Features** — individual portfolio work items, linked to a Service,
   paginated on the Portfolio page
+- **Projects** — case studies: cover, quick facts and a story made of ordered
+  blocks (text, photo, photo group, YouTube video, text beside photo, cards,
+  results). Each project can have its own color and client logo, and each block
+  a dark, light or project-color background. New ones are drafts until
+  published; admins can preview drafts at the normal `/projects/:id` URL.
+  Photos are shrunk in the browser and uploaded one per request to stay under
+  Vercel's 4.5MB body limit. Video is YouTube links only.
 - **Partners** — logos shown in the "Trusted By" section
 - **Team Members** / **Team Activities** — About page content
 - **Contact Banners** — hero content for the Contact page

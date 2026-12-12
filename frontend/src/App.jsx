@@ -4,6 +4,8 @@ import PublicLayout from "./components/PublicLayout"
 
 const Home = lazy(() => import("./pages/Home"))
 const Portfolio = lazy(() => import("./pages/Works"))
+const Projects = lazy(() => import("./pages/Projects"))
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail"))
 const Service = lazy(() => import("./pages/Service"))
 const About = lazy(() => import("./pages/About"))
 const Contact = lazy(() => import("./pages/Contact"))
@@ -23,6 +25,8 @@ function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/service" element={<Service />} />
             <Route path="/service/:id" element={<ServiceDetail />} />
             <Route path="/about" element={<About />} />
@@ -37,6 +41,7 @@ function App() {
           <Route path="/admin/banners" element={<Dashboard />} />
           <Route path="/admin/services" element={<Dashboard />} />
           <Route path="/admin/features" element={<Dashboard />} />
+          <Route path="/admin/projects" element={<Dashboard />} />
           <Route path="/admin/partners" element={<Dashboard />} />
           <Route path="/admin/contact-banners" element={<Dashboard />} />
           <Route path="/admin/portfolio-banners" element={<Dashboard />} />
@@ -46,7 +51,7 @@ function App() {
           <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
 
           {/* Fallback: redirect unknown paths to home */}
-          <Route path="*" element={<Navigate to="/home" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

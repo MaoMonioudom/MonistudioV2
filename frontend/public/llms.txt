@@ -6,6 +6,7 @@
 
 - [Home](https://moniimagestudio.com/): Overview of Moni Image Studio, featured work, and highlighted services.
 - [Portfolio](https://moniimagestudio.com/portfolio): Gallery of past photography and imaging projects.
+- [Projects](https://moniimagestudio.com/projects): Case studies telling the story behind selected projects, with photos and video.
 - [Services](https://moniimagestudio.com/service): List of photography and imaging services offered.
 - [About](https://moniimagestudio.com/about): Background on the studio and its team.
 - [Contact](https://moniimagestudio.com/contact): Contact information and inquiry form for booking services.

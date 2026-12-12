@@ -65,7 +65,7 @@ const getFeature = async (req, res) => {
 // @access  Private (Admin only)
 const createFeature = async (req, res) => {
   try {
-    const { title, description, serviceId, detailDescription } = req.body;
+    const { title, description, serviceId, detailDescription, showOnHome } = req.body;
     let imageUrl = req.body.imageUrl;
     let moreImages = [];
 
@@ -93,6 +93,7 @@ const createFeature = async (req, res) => {
       serviceId: serviceId || null,
       detailDescription: detailDescription || '',
       moreImages: moreImages,
+      showOnHome: showOnHome === true || showOnHome === 'true',
     });
     res.status(201).json(feature);
   } catch (error) {
