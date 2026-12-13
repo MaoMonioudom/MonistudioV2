@@ -6,6 +6,7 @@ import Seo from "../components/Seo.jsx"
 import Nav from "../components/Nav.jsx"
 import SmokeWisp from "../components/SmokeWisp.jsx"
 import PortfolioHero from "../components/PortfolioHero.jsx"
+import FilterBar from "../components/FilterBar.jsx"
 import InTouchMessage from "../components/InTouchMessage.jsx"
 import Footer from "../components/Footer.jsx"
 
@@ -97,25 +98,14 @@ export default function Works() {
           </div>
 
           {/* Filters */}
-          <div className="max-w-[1360px] mx-auto flex justify-start gap-3 mb-16 overflow-x-auto no-scrollbar px-1 -mx-1">
-            {categories.map(category => (
-              <button
-                key={category}
-                onClick={() => {
-                  setActiveCategory(category)
-                  setCurrentPage(1)
-                }}
-                className={`flex-shrink-0 uppercase text-xs md:text-sm font-bold tracking-wider px-4 py-2 rounded-full border transition-colors duration-300
-                  ${
-                    activeCategory === category
-                      ? "bg-brand-green text-white border-brand-green"
-                      : "text-gray-400 border-white/15 hover:text-white hover:border-white/40"
-                  }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          <FilterBar
+            options={categories}
+            active={activeCategory}
+            onChange={(category) => {
+              setActiveCategory(category)
+              setCurrentPage(1)
+            }}
+          />
 
           {/* Works Grid */}
           {loading ? (

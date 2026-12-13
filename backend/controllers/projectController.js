@@ -100,7 +100,7 @@ const cleanBlocks = (blocks) => {
 const readProject = (body) => {
   const data = {};
 
-  ['title', 'summary', 'coverImage', 'logo', 'client', 'location', 'date'].forEach((field) => {
+  ['title', 'summary', 'coverImage', 'logo'].forEach((field) => {
     if (body[field] !== undefined) data[field] = text(body[field]);
   });
   ['published', 'showOnHome'].forEach((field) => {
@@ -215,6 +215,35 @@ const uploadProjectImage = (req, res) => {
   res.status(201).json({ url: req.file.path });
 };
 
+// @desc    Delete uploaded images that never made it into a saved project
+// @route   POST /api/projects/upload/discard
+// @access  Private (Admin only)
+const discardProjectImages = async (req, res) => {
+  try {
+    const urls = (Array.isArray(req.body.urls) ? req.body.urls : []).filter(
+      (url) => typeof url === 'string' && url
+    );
+
+    // A save can succeed even if its reply got lost, so never trust the
+    // browser alone: skip anything a project is using.
+    for (const url of urls) {
+      const inUse = await Project.exists({
+        $or: [
+          { coverImage: url },
+          { logo: url },
+          { 'blocks.images': url },
+          { 'blocks.cards.image': url },
+        ],
+      });
+      if (!inUse) await deleteImage(url);
+    }
+
+    res.status(200).json({ message: 'Unused images removed' });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
 // @desc    Create a project
 // @route   POST /api/projects
 // @access  Private (Admin only)
@@ -271,6 +300,7 @@ module.exports = {
   getAdminProjects,
   getAdminProject,
   uploadProjectImage,
+  discardProjectImages,
   createProject,
   updateProject,
   deleteProject,

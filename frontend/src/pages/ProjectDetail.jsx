@@ -76,13 +76,6 @@ function ProjectStory({ id }) {
     )
   }
 
-  const facts = [
-    ["Client", project.client],
-    ["Date", project.date],
-    ["Location", project.location],
-    ["Service", project.serviceId?.title],
-  ].filter(([, value]) => value)
-
   return (
     <>
       <Seo
@@ -118,7 +111,7 @@ function ProjectStory({ id }) {
             {project.logo && (
               <img
                 src={sizedImage(project.logo, 600)}
-                alt={project.client ? `${project.client} logo` : "Client logo"}
+                alt="Client logo"
                 draggable="false"
                 className="mt-8 max-h-20 md:max-h-24 max-w-[220px] object-contain object-left"
               />
@@ -131,18 +124,6 @@ function ProjectStory({ id }) {
         </header>
 
         <div className="max-w-[1248px] mx-auto px-6">
-          {/* Quick facts */}
-          {facts.length > 0 && (
-            <dl className="grid grid-cols-2 md:flex md:flex-wrap gap-x-16 gap-y-6 border-y border-white/10 py-8">
-              {facts.map(([label, value]) => (
-                <div key={label} className="min-w-0">
-                  <dt className="text-white/50 text-xs uppercase tracking-[0.2em] mb-2">{label}</dt>
-                  <dd className="text-white font-semibold break-words">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
           {project.coverVideoUrl && (
             <div className="mt-16 mb-8">
               <YouTubeVideo url={project.coverVideoUrl} title={project.title} />

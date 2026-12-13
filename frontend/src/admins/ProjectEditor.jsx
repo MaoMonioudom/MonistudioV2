@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { FiArrowLeft, FiArrowUp, FiArrowDown, FiTrash2, FiX, FiType, FiImage, FiGrid, FiYoutube, FiColumns, FiCreditCard, FiBarChart2, FiPlus } from 'react-icons/fi';
 import { parseYouTube } from '../utils/youtube';
@@ -64,9 +64,6 @@ const allPhotos = (form) =>
 const toForm = (project) => ({
   title: project?.title || '',
   summary: project?.summary || '',
-  client: project?.client || '',
-  location: project?.location || '',
-  date: project?.date || '',
   serviceId: project?.serviceId?._id || '',
   coverVideoUrl: project?.coverVideoUrl || '',
   published: project?.published || false,
@@ -76,6 +73,19 @@ const toForm = (project) => ({
   accentColor: project?.accentColor || '',
   blocks: (project?.blocks || []).map(toBlock),
 });
+
+const authConfig = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem('adminToken')}` } });
+
+// Removes photos that were uploaded but didn't end up in a saved project.
+// The server keeps any that a project is using.
+const discardUploads = (session, keep = []) => {
+  const urls = [...session.uploaded].filter((url) => !keep.includes(url));
+  session.uploaded.clear();
+  if (urls.length === 0) return;
+  axios
+    .post(`${API_URL}/projects/upload/discard`, { urls }, authConfig())
+    .catch((err) => console.error('Could not remove unused photos:', err));
+};
 
 const Field = ({ label, children }) => (
   <label className="block">
@@ -185,6 +195,18 @@ const ProjectEditor = ({ project, services, onCancel, onSaved }) => {
   const [dirty, setDirty] = useState(false);
   const [progress, setProgress] = useState(''); // Non-empty while saving
   const [error, setError] = useState('');
+  const sessionRef = useRef({ uploaded: new Set(), saving: false, closed: false });
+
+  // Runs however the editor is closed: Cancel, or another admin page.
+  // If a save is still going, it cleans up after itself instead.
+  useEffect(() => {
+    const session = sessionRef.current;
+    session.closed = false;
+    return () => {
+      session.closed = true;
+      if (!session.saving) discardUploads(session);
+    };
+  }, []);
 
   const update = (changes) => {
     setDirty(true);
@@ -268,7 +290,9 @@ const ProjectEditor = ({ project, services, onCancel, onSaved }) => {
     setError(problem);
     if (problem) return;
 
-    const config = { headers: { Authorization: `Bearer ${localStorage.getItem('adminToken')}` } };
+    const config = authConfig();
+    const session = sessionRef.current;
+    session.saving = true;
     const photos = allPhotos(form);
     const urlOf = (photo) => (photo ? urls.get(photo.key) : '');
     const waiting = photos.filter((photo) => !photo.url);
@@ -281,15 +305,13 @@ const ProjectEditor = ({ project, services, onCancel, onSaved }) => {
         data.append('image', await prepareForUpload(photo.file, { isLogo: photo.key === form.logo?.key }));
         const response = await axios.post(`${API_URL}/projects/upload`, data, config);
         urls.set(photo.key, response.data.url);
+        session.uploaded.add(response.data.url);
       }
 
       setProgress('Saving...');
       const body = {
         title: form.title,
         summary: form.summary,
-        client: form.client,
-        location: form.location,
-        date: form.date,
         serviceId: form.serviceId,
         coverVideoUrl: form.coverVideoUrl,
         published: form.published,
@@ -314,8 +336,12 @@ const ProjectEditor = ({ project, services, onCancel, onSaved }) => {
       if (project) await axios.put(`${API_URL}/projects/${project._id}`, body, config);
       else await axios.post(`${API_URL}/projects`, body, config);
 
+      session.saving = false;
+      discardUploads(session, photos.map(urlOf));
       await onSaved();
     } catch (err) {
+      session.saving = false;
+      if (session.closed) discardUploads(session);
       setError(err.response?.data?.message || err.message || 'Something went wrong');
       // Remember what did upload, so trying again doesn't send it twice.
       const keepUrl = (photo) => photo && { ...photo, url: urls.get(photo.key) };
@@ -365,25 +391,14 @@ const ProjectEditor = ({ project, services, onCancel, onSaved }) => {
             />
           </Field>
 
-          <div className="grid md:grid-cols-2 gap-4">
-            <Field label="Client">
-              <input type="text" value={form.client} onChange={(e) => update({ client: e.target.value })} className={inputClass} />
-            </Field>
-            <Field label="Date">
-              <input type="text" value={form.date} onChange={(e) => update({ date: e.target.value })} className={inputClass} placeholder="March 2026" />
-            </Field>
-            <Field label="Location">
-              <input type="text" value={form.location} onChange={(e) => update({ location: e.target.value })} className={inputClass} />
-            </Field>
-            <Field label="Service">
-              <select value={form.serviceId} onChange={(e) => update({ serviceId: e.target.value })} className={inputClass}>
-                <option value="">None</option>
-                {services.map((service) => (
-                  <option key={service._id} value={service._id}>{service.title}</option>
-                ))}
-              </select>
-            </Field>
-          </div>
+          <Field label="Service (optional, shown as a small label on the projects page)">
+            <select value={form.serviceId} onChange={(e) => update({ serviceId: e.target.value })} className={inputClass}>
+              <option value="">None</option>
+              {services.map((service) => (
+                <option key={service._id} value={service._id}>{service.title}</option>
+              ))}
+            </select>
+          </Field>
 
           <div>
             {form.cover && (

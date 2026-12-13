@@ -5,7 +5,6 @@ import { sizedImage } from "../utils/images"
 // Wide, magazine-style project teaser. Alternates sides down the page.
 export default function ProjectRow({ project, flip = false }) {
   const [ref, inView] = useInView({ threshold: 0, rootMargin: "0px 0px -10% 0px" })
-  const facts = [project.client, project.location, project.date].filter(Boolean)
 
   return (
     <Link
@@ -34,7 +33,6 @@ export default function ProjectRow({ project, flip = false }) {
           {project.title}
         </h3>
         <p className="text-brand-white/80 mt-4 leading-relaxed line-clamp-3">{project.summary}</p>
-        {facts.length > 0 && <p className="text-white/50 text-sm mt-4">{facts.join("  ·  ")}</p>}
         <span className="inline-flex items-center gap-2 text-white font-bold text-sm mt-6">
           View project
           <span aria-hidden="true" className="group-hover:translate-x-1.5 transition-transform duration-300">&rarr;</span>

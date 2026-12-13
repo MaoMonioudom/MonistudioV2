@@ -67,7 +67,7 @@ route file mounted under `/api/<resource>` in `server.js`:
   filter buttons)
 - **Features** — individual portfolio work items, linked to a Service,
   paginated on the Portfolio page
-- **Projects** — case studies: cover, quick facts and a story made of ordered
+- **Projects** — case studies: cover and a story made of ordered
   blocks (text, photo, photo group, YouTube video, text beside photo, cards,
   results). Each project can have its own color and client logo, and each block
   a dark, light or project-color background. New ones are drafts until

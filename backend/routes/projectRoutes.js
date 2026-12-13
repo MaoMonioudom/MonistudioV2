@@ -6,6 +6,7 @@ const {
   getAdminProjects,
   getAdminProject,
   uploadProjectImage,
+  discardProjectImages,
   createProject,
   updateProject,
   deleteProject,
@@ -23,6 +24,7 @@ const uploadImage = (req, res, next) =>
 router.get('/admin', protect, getAdminProjects);
 router.get('/admin/:id', protect, getAdminProject);
 router.post('/upload', protect, uploadImage, uploadProjectImage);
+router.post('/upload/discard', protect, discardProjectImages);
 router.post('/', protect, createProject);
 router.put('/:id', protect, updateProject);
 router.delete('/:id', protect, deleteProject);

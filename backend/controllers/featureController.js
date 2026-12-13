@@ -189,11 +189,8 @@ const deleteFeature = async (req, res) => {
       throw new Error('Feature not found');
     }
 
-    if (feature.imageUrl) {
-        await deleteImage(feature.imageUrl);
-    }
-    
     await feature.deleteOne();
+    await Promise.all([feature.imageUrl, ...(feature.moreImages || [])].map(deleteImage));
     res.status(200).json({ id: req.params.id });
   } catch (error) {
     res.status(400).json({ message: error.message });

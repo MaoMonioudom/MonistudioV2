@@ -61,9 +61,6 @@ const projectSchema = mongoose.Schema(
     coverVideoUrl: { type: String, default: '' }, // Optional YouTube link
     accentColor: { type: String, default: '' }, // Hex color, empty = Moni green
     logo: { type: String, default: '' }, // Client logo, shown on the cover
-    client: { type: String, default: '', trim: true },
-    location: { type: String, default: '', trim: true },
-    date: { type: String, default: '', trim: true }, // Free text, e.g. "March 2026"
     serviceId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Service',
